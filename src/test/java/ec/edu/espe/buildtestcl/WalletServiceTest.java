@@ -117,4 +117,19 @@ public class WalletServiceTest {
     }
 
     //probando ramas locales
+    @Test
+    void withdraw_insufucuentFunds_shuoldThrow_andNo(){
+        // Arrange
+        Wallet wallet = new Wallet("Luis@espe.edu.ec",300);
+        String walletId = "2"; // usar id numérico como string
+
+        when(walletRepository.findById(anyLong())).thenReturn(Optional.of(wallet));
+
+        IllegalStateException exception = assertThrows(IllegalStateException.class, () ->
+                walletService.withdraw(walletId,500));
+
+        assertEquals("Insufficient funds",exception.getMessage());
+        verify(walletRepository,never()).save(any());
+
+    }
 }
